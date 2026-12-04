@@ -1,0 +1,25 @@
+{
+  "name": "helipad-downwash-safety",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "直升机旋翼下洗流与楼顶/地面停机坪安全评估系统 (TypeScript + WebGPU)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:physics": "tsx scripts/physics-test.ts",
+    "test:wgsl": "tsx scripts/wgsl-validate.ts",
+    "test:smoke": "tsx scripts/smoke-test.ts",
+    "test": "npm run test:physics && npm run test:wgsl"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@webgpu/types": "^0.1.74",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wgsl_reflect": "^1.6.0"
+  }
+}
