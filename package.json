@@ -1,0 +1,19 @@
+{
+  "name": "helideck-downwash-assess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "直升机旋翼下洗流与停机坪安全评估系统 (WebGPU + TypeScript)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "node --experimental-strip-types --loader ./tools/ts-loader.mjs tools/validate-physics.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@webgpu/types": "^0.1.51",
+    "typescript": "~5.7.2",
+    "vite": "^5.4.11"
+  }
+}

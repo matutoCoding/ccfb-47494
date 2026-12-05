@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>WebGPU 冒烟测试</title></head>
+<body>
+<pre id="log">启动中…</pre>
+<canvas id="c" width="640" height="480"></canvas>
+<script type="module">
+  const logEl = document.getElementById('log');
+  const lines = [];
+  function log(msg) { lines.push(msg); logEl.textContent = lines.join('\n'); }
+
+  try {
+    if (!navigator.gpu) throw new Error('无 navigator.gpu');
+    const adapter = await navigator.gpu.requestAdapter();
+    if (!adapter) throw new Error('无 adapter');
+    log('1. WebGPU adapter: ' + (adapter.info?.description || 'SwiftShader/未知'));
+    const device = await adapter.requestDevice();
+    log('2. device 就绪');
+
+    const { GpuSimulation } = await import('/src/gpu/GpuSimulation.ts');
+    const canvas = document.getElementById('c');
+    const sim = new GpuSimulation(canvas);
+    await sim.init();
+    log('3. GpuSimulation 管线创建成功（含 WGSL 编译）');
+
+    const { buildFlowParams } = await import('/src/physics/downwash.ts');
+    const { buildSeedData } = await import('/src/core/seedData.ts');
+    const seed = buildSeedData();
+    const ac = seed.aircraft[0];
+    const pad = seed.helipads[0];
+    const fp = buildFlowParams(ac, pad, 10, 0, 180, 0.4);
+    log(`4. 流场: R=${fp.R}m vi=${fp.viH.toFixed(2)}m/s h=${fp.h}m`);
+
+    sim.setParticleCount(200000);
+    sim.updateUniforms(fp, seed.buildings.slice(0, 12), 80);
+    log('5. 20 万粒子缓冲分配 + uniform 写入成功');
+
+    // 跑 120 帧（2 秒）
+    sim.setCamera({ mode: 'plan', center: [0, 0, pad.z], extent: 80 });
+    const cam = sim.cameraStatePublic();
+    const t0 = performance.now();
+    for (let i = 0; i < 120; i++) sim.frame(cam, 1);
+    const elapsed = performance.now() - t0;
+    log(`6. 120 帧计算+渲染完成，总耗时 ${elapsed.toFixed(0)}ms，平均 ${(elapsed / 120).toFixed(2)} ms/帧`);
+
+    // 显式异步回读（await 让出事件循环让 mapAsync 完成）
+    const stats = await sim.readStatsNow();
+    log(`7. 统计回读: 粒子最大风速=${stats.maxSpeed.toFixed(2)} m/s, 平均=${stats.meanSpeed.toFixed(2)} m/s`);
+    if (!(stats.maxSpeed > 5)) throw new Error('粒子最大风速异常偏低，流场可能未生效');
+    if (!(stats.meanSpeed > 1)) throw new Error('粒子平均风速异常');
+
+    // 3D 视角也跑一遍（透视管线）
+    sim.setCamera({ mode: 'orbit' });
+    for (let i = 0; i < 30; i++) sim.frame(cam, 1);
+    log('8. 3D 斜视管线 30 帧通过');
+
+    // 切换粒子规模（触发缓冲重建）
+    sim.setCamera({ mode: 'plan' });
+    sim.forceReseed(50000);
+    for (let i = 0; i < 10; i++) sim.frame(cam, 1);
+    log('9. 粒子规模切换 5 万 + 重播种通过');
+
+    sim.destroy();
+    log('\n✅ 全部冒烟测试通过');
+    document.title = 'SMOKE_TEST_PASS';
+  } catch (err) {
+    log('❌ 失败: ' + (err?.stack || err));
+    document.title = 'SMOKE_TEST_FAIL';
+  }
+</script>
+</body>
+</html>

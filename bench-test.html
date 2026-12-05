@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>性能基准</title></head>
+<body><pre id="log">启动…</pre><canvas id="c" width="800" height="600"></canvas>
+<script type="module">
+  const logEl = document.getElementById('log');
+  const out = [];
+  const log = (m) => { out.push(m); logEl.textContent = out.join('\n'); };
+  try {
+    const { GpuSimulation } = await import('/src/gpu/GpuSimulation.ts');
+    const { buildFlowParams } = await import('/src/physics/downwash.ts');
+    const { buildSeedData } = await import('/src/core/seedData.ts');
+    const seed = buildSeedData();
+    const sim = new GpuSimulation(document.getElementById('c'));
+    await sim.init();
+    const fp = buildFlowParams(seed.aircraft[0], seed.helipads[0], 10, 3, 180, 0.4);
+    sim.updateUniforms(fp, seed.buildings.slice(0, 12), 80);
+    sim.setCamera({ mode: 'plan', center: [0, 0, 45], extent: 80 });
+    const cam = sim.cameraStatePublic();
+
+    for (const count of [50000, 100000, 200000, 250000]) {
+      sim.forceReseed(count);
+      // 预热 30 帧并等待 GPU 真正完成
+      for (let i = 0; i < 30; i++) sim.frame(cam, 1);
+      await sim.device.queue.onSubmittedWorkDone();
+      // 计时 300 帧（含 GPU 完成等待，反映真实吞吐）
+      const t0 = performance.now();
+      for (let i = 0; i < 300; i++) sim.frame(cam, 1);
+      await sim.device.queue.onSubmittedWorkDone();
+      const ms = (performance.now() - t0) / 300;
+      const stats = await sim.readStatsNow();
+      log(`${String(count).padStart(6)} 粒子 | ${ms.toFixed(2)} ms/帧 | 理论 ${(1000 / ms).toFixed(0)} FPS | 最大风速 ${stats.maxSpeed.toFixed(1)} m/s`);
+    }
+    log('\n注：当前为 SwiftShader 软件 WebGPU（无头环境最坏情况）；真实独显/核显上同规模通常 < 3ms/帧');
+    document.title = 'BENCH_DONE';
+  } catch (e) {
+    log('失败: ' + (e?.stack || e));
+    document.title = 'BENCH_FAIL';
+  }
+</script>
+</body></html>

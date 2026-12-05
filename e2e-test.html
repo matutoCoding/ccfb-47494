@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>应用 E2E 测试</title></head>
+<body>
+<div id="app"></div>
+<script>
+  window.__stage = 'script-start';
+  window.addEventListener('error', (e) => { window.__stage = 'window-error: ' + (e.message + ' ' + (e.filename || '') + ':' + (e.lineno || '')); });
+  window.addEventListener('unhandledrejection', (e) => { window.__stage = 'unhandledrejection: ' + (e.reason?.stack || e.reason); });
+</script>
+<script type="module">
+  const results = [];
+  function check(name, ok, detail = '') {
+    results.push({ name, ok, detail });
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${detail}`);
+  }
+  try {
+    window.__stage = 'importing-app';
+    const { bootstrap } = await import('/src/ui/app.ts');
+    window.__stage = 'imported';
+    const root = document.getElementById('app');
+    await bootstrap(root);
+    window.__stage = 'bootstrapped';
+    await new Promise((r) => setTimeout(r, 800));
+
+    // 1. 导航与六个页面
+    const routes = ['aircraft', 'helipad', 'environment', 'sim', 'danger', 'report'];
+    for (const route of routes) {
+      location.hash = `#/${route}`;
+      await new Promise((r) => setTimeout(r, 350));
+      const main = document.querySelector('main');
+      check(`页面挂载 ${route}`, !!main && main.children.length > 0, `children=${main?.children.length ?? 0}`);
+    }
+
+    // 2. IndexedDB 种子数据
+    const { db } = await import('/src/core/db.ts');
+    const [aircraft, helipads, buildings, zones, objects, routesDb] = await Promise.all([
+      db.getAll('aircraft'), db.getAll('helipads'), db.getAll('buildings'),
+      db.getAll('pedestrianZones'), db.getAll('looseObjects'), db.getAll('routes'),
+    ]);
+    check('种子：3 种机型', aircraft.length === 3, String(aircraft.length));
+    check('种子：3 个停机坪', helipads.length === 3, String(helipads.length));
+    check('种子：建筑已布置', buildings.length >= 6, String(buildings.length));
+    check('种子：行人区已布置', zones.length >= 5, String(zones.length));
+    check('种子：松散物含空调外机罩', objects.some((o) => o.catalogType === 'ac-cover'), String(objects.length));
+    check('种子：进近路线 ≥4', routesDb.length >= 4, String(routesDb.length));
+
+    // 3. 停机坪类型校验
+    check('含楼顶坪与地面坪', helipads.some((h) => h.type === 'rooftop') && helipads.some((h) => h.type === 'ground'));
+
+    // 4. 仿真页 GPU 内容
+    location.hash = '#/sim';
+    await new Promise((r) => setTimeout(r, 1500));
+    const hudChips = document.querySelectorAll('.hud .chip').length;
+    check('仿真页 HUD 渲染', hudChips >= 4, `chips=${hudChips}`);
+    const fpsText = document.querySelector('#hud-fps')?.textContent ?? '';
+    check('FPS 指标在更新', /\d/.test(fpsText), fpsText);
+
+    // 5. 危险区页
+    location.hash = '#/danger';
+    await new Promise((r) => setTimeout(r, 1200));
+    const badges = document.querySelectorAll('.badge-pill').length;
+    check('危险区页有判定徽章', badges > 0, `badges=${badges}`);
+    const redBadges = document.querySelectorAll('.badge-pill.red').length;
+    check('存在超限红色标记（题述场景应有）', redBadges > 0, `red=${redBadges}`);
+
+    // 6. 报告页生成
+    location.hash = '#/report';
+    await new Promise((r) => setTimeout(r, 400));
+    const genBtn = [...document.querySelectorAll('button')].find((b) => b.textContent.includes('生成并保存'));
+    check('报告生成按钮存在', !!genBtn);
+    genBtn?.click();
+    await new Promise((r) => setTimeout(r, 500));
+    const reportDoc = document.querySelector('.report-doc');
+    check('报告文档渲染', !!reportDoc);
+    const findings = reportDoc?.querySelectorAll('.finding').length ?? 0;
+    check('报告含结论条目', findings >= 4, `findings=${findings}`);
+    const reports = await db.getAll('reports');
+    check('报告已写入 IndexedDB', reports.length >= 1, String(reports.length));
+
+    // 7. 机型页派生量
+    location.hash = '#/aircraft';
+    await new Promise((r) => setTimeout(r, 400));
+    const statVs = [...document.querySelectorAll('.stat .v')].map((e) => e.textContent);
+    check('机型页显示诱导速度', statVs.some((t) => t && t.includes('m/s')));
+
+    const failed = results.filter((r) => !r.ok);
+    document.title = failed.length === 0 ? 'E2E_PASS' : 'E2E_FAIL';
+    window.__e2e = { results, failed: failed.length };
+  } catch (err) {
+    console.error(err);
+    document.title = 'E2E_FAIL';
+    window.__e2e = { error: String(err?.stack || err) };
+  }
+</script>
+</body>
+</html>
