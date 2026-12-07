@@ -1,0 +1,1063 @@
+Experimental Investigation of Rotorcraft Outwash in Ground
+                                   Effect
+
+                         Philip E. Tanner and Austin D. Overmeyer
+      U.S. Army Joint Research Program Office, Aeroflightdynamics Directorate
+
+                  NASA Langley Research Center, Hampton, VA 23681
+
+                          Luther N. Jenkins and Chung-Sheng Yao
+                              Flow Physics and Controls Branch
+
+                  NASA Langley Research Center, Hampton, VA 23681
+
+                                        Scott M. Bartram
+                   Advanced Measurement and Data Systems Branch
+                  NASA Langley Research Center, Hampton, VA 23681
+
+                                      Abstract
+
+The wake characteristics of a rotorcraft are affected by the proximity of a rotor to the ground surface, especially
+during hover. Ground effect is encountered when the rotor disk is within a distance of a few rotor radii above the
+ground surface and results in an increase in thrust for a given power relative to that same power condition with the
+rotor out of ground effect. Although this phenomenon has been highly documented and observed since the
+beginning of the helicopter age, there is still a relatively little amount of flowfield data existing to help understand
+its features. Joint Army and NASA testing was conducted at NASA Langley Research Center using a powered
+rotorcraft model in hover at various rotor heights and thrust conditions in order to contribute to the complete
+outwash data set. The measured data included outwash velocities and directions, rotor loads, fuselage loads, and
+ground pressures. The researchers observed a linear relationship between rotor height and percent download on
+the fuselage, peak mean outwash velocities occurring at radial stations between 1.7 and 1.8 r/R regardless of rotor
+height, and the measurement azimuthal dependence of the outwash profile for a model incorporating a fuselage.
+Comparisons to phase-locked PIV data showed similar contours but a more contracted wake boundary for the PIV
+data. This paper describes the test setup and presents some of the averaged results.
+
+              Nomenclature                                RTC  Rotor Test Cell
+
+A     rotor disk area, ft2                                T    rotor thrust, lb
+CP    rotor power coefficient, P/A3R3
+CT    rotor thrust coefficient, T/A2R2                    T    rotor thrust OGE, lb
+CT/   blade loading coefficient
+DL    disk loading, lb/ft2                                Vh   hover induced velocity, /2, ft/s
+GRMS  General Rotor Model System
+h     measurement vertical location, ft                   Vr   radial outwash velocity, ft/s
+IGE   in ground effect
+LaRC  Langley Research Center                             z    rotor hub height, ft
+OGE   out of ground effect
+P     rotor power, hp                                          air density, slug/ft3
+p     ground static pressure, lb/ft2
+PIV   Particle Image Velocimetry                               roll angle, deg
+R     rotor radius, ft
+r     measurement radial location, ft                          measurement plane azimuth angle, deg
+
+                                                               rotor rotational speed, rad/s
+
+                                                               Introduction
+
+Presented at the AHS 71st Annual Forum, Virginia          The behavior of the wake of a rotorcraft can be greatly
+Beach, Virginia, May 5­7, 2015. This is a work of the     influenced by the proximity of the rotor to obstacles that
+U.S. Government and is not subject to copyright           disturb the development of the rotor wake or constrain
+protection in the U.S. AMRDEC Public Release Control      the flow into the rotor. The most significant of these
+Number PR1615.                                            obstructions is the ground surface. In Ref. 1, Leishman
+                                                          states that while the effect commonly referred to as
+                                                          ground effect has been observed since the dawn of the
+                                                          helicopter age, the aerodynamics governing the rotor
+                                                          wake under these conditions are still not fully
+                                                          understood. This phenomenon most prominently
+                                                          affects rotorcraft operating in hover, but it also
+
+                                                       1
+influences performance during low speed forward flight. observed was the existence of stagnation bubbles in the
+
+For rotorcraft hovering close to the ground, the rotor impingement region (Ref. 20) and even
+
+slipstream must rapidly expand as it approaches the movement/oscillation of the impingement point,
+
+surface, transitioning from the mostly-vertical occasionally stretching and transitioning into an
+
+downwash to radial outwash that develops into a radial impingement line (Ref. 19).
+
+wall jet (Ref. 2). This alters the velocity of the slipstream     In the most ideal case, operating a rotorcraft within the
+and the induced velocity, which in turn affects the rotor         ground effect region results in an increase in measured
+thrust and power. A comparison of wake behaviors is               thrust for a given power when compared to that same
+illustrated in Figure 1. The image on the left (a) shows a        power condition out of ground effect (or, conversely, a
+rotor hovering out of ground effect (OGE), where the              reduction in the power required for a given thrust). This
+rotor wake behaves without effect from any outside                thrust augmentation increases in magnitude as the rotor
+disturbance and displays the natural contraction to the           height above the ground surface is reduced. Figure 2,
+far wake region, while the right image (b) depicts a rotor        which builds on Johnson's work in Ref. 21, shows the
+hovering at an altitude approximately 2 rotor radii high,         ratio of thrust required at a specific rotor height IGE to
+and thus in ground effect (IGE), and the rotor wake that          the corresponding OGE thrust value, plotted against the
+results.                                                          rotor height (which is non-dimensionalized by the rotor
+
+Much work has been done in the past to investigate the radius). The experimental data is taken from a variety of
+
+behavior of the rotor wake in and out of ground effect. flight test and model test sources with extensively
+
+Experiments using models with a variety of rotor sizes different rotor sizes (Refs. 5-7 and 22-29) and includes
+
+have been conducted, ranging on the order of a few data from this test effort (referred to as test number
+
+inches in radius (both isolated, Ref. 3, and with a T613). Also plotted are curves based on empirical
+
+fuselage, Ref. 4), to more common model rotor radius models developed by Cheeseman and Bennett (Ref. 25),
+
+sizes of one to five feet (e.g., Refs. 6-8), to very large Hayden (Ref. 30), Law (Ref. 31) and Zbrozek (Ref. 24).
+
+rotors, such as a 37.5 ft (Ref. 9) or 46 ft (Ref. 10) radius. This figure shows that there is a significant thrust
+
+Most of these past tests did not investigate the effect augmentation in hover due to the presence of the
+
+that the fuselage had on the behavior of the wake as ground surface for rotor heights around two radii (one
+
+they were either performed using an isolated rotor or diameter) and less. Also evident is that the rotor is
+
+did not have the capability of removing the decreased generally considered to be fully OGE at rotor heights of
+
+fuselage download from the measured reduction in at least three rotor radii, although some researchers
+
+thrust required as the rotor height was lessened. Flight prefer to define OGE as rotor heights above four radii.
+
+tests have been performed using a number of military In Harris' book on helicopter performance and design
+
+and civilian airframes to better understand the (Ref. 32), he comments that very few conventional
+
+performance effects of operating a rotor close to the helicopters can experience a rotor height ratio less than
+
+ground. Many of these flight tests also measured the 60% of the radius based on the physical dimensions of
+
+resulting radial outwash velocities close to the ground, the aircraft, as the rotor hub is generally at a height of at
+
+helping to define the operational environment and least this magnitude when the aircraft is on the ground
+
+develop safe working zones for personnel conducting and not in flight. The IGE behavior can be complicated
+
+operations on the ground nearby. Most of these by the angle of the ground surface beneath the aircraft,
+
+measurements were obtained using traversing arrays of the presence of obstacles in the flowfield, the
+
+pitot probes (Ref. 11), mechanical anemometers (Refs. environmental conditions and the flight dynamics during
+
+12 and 13) or ultrasonic anemometers (Refs. 14-16).               the approach to hover. Leishman notes in Ref. 1 that
+
+There have been several studies that examine the effect           observations suggest the magnitude of the effects
+of impinging jets onto a ground surface, and while                caused by the presence of the ground plane are
+geared more towards VTOL aircraft with extremely high             influenced to varying degrees by a number of rotor
+disc loadings, they still display the outwash                     parameters such as the blade loading, aspect ratio,
+characteristics and the associated wall jet similar to            solidity, and blade twist and tip shape. Ground effect
+rotorcraft. These are notable in that many of the studies         can also impact tail rotor performance a measurable
+observed turbulent fluctuations propagating radially              amount (Ref. 32). Some of the existing empirical models
+from the impingement region (Ref. 17) with an almost              attempt to address the effects of these variables.
+
+periodic nature at times (Ref. 18). This periodicity was Operationally, the resulting reduction in the power
+
+discovered to be caused by the formation, coalescence required for a given thrust condition allows a helicopter
+
+and breakdown of roll-up ring vortices (Ref. 19). Also to hover IGE at a higher gross weight or density altitude
+
+                                                               2
+than would be possible under the same conditions OGE. these predictions are crucial in determining if
+
+It also serves as a sort of cushion that is felt near the sufficiently-sized areas of safe operations would exist for
+
+ground when a helicopter is descending to land (Ref. 1). personnel operating and obstacles located nearby the
+
+These benefits, however, can lead to overloading conceptual aircraft. Similar downwash and outwash
+
+aircraft such that they can hover initially after takeoff models can also be used for brownout cloud prediction
+
+but fail to gain altitude once they attempt to ascend methods in order to improve the understanding of the
+
+outside of the IGE region. It should be noted that this degraded visual environment that results from the large
+
+effect is different from power settling, in which an dust clouds caused by helicopter operations close to the
+
+increase in power is required during a descent in order ground of an unimproved landing site. In this scenario,
+
+to overcome the losses encountered by the wake the high radial flow velocities near the ground can lift up
+
+behavior being unable to convect away from the rotor loose surface particles, evolving into large dust clouds
+
+(Ref. 1). Another aspect of IGE and OGE hover that has (or snow clouds if in an arctic environment) that can
+
+been explored very little is the effect that obstacle- obscure a pilot's vision and cause spatial disorientation
+
+induced and wind-induced recirculation has on rotor that can potentially lead to loss of the aircraft and/or
+
+performance. The obstacle-induced recirculation aspect passengers (Ref. 33). These brownout prediction
+
+is particularly important for rotorcraft operating in models depend on an accurate representation of the
+
+urban environments, not only for military operators, but rotor flowfield and wake characteristics throughout the
+
+also for civilian operators flying in air ambulance and OGE and IGE regions in order to reasonably predict the
+
+business roles.                                                key features of the resulting cloud, such as its size,
+
+While there have been a number of computational shape, and growth rate.
+
+models developed to predict the IGE wake behavior for                            Test Description
+both hover and low speed forward flight using vortex
+methods and grid-based computational fluid dynamics,           Joint U.S. Army and NASA testing was conducted at
+there has been relatively little success in accurately         NASA Langley Research Center (LaRC) in order to
+predicting the rotor performance when compared to              address the knowledge deficiency that exists regarding
+experimental results, especially in hover (Ref. 1).            rotor outwash IGE. The data presented in this paper
+Industry in general tends to optimistically predict the        were gathered during the first and second phases of a
+hover performance of new aircraft, with the actual             broader test effort that is planned to occur over multiple
+(reduced) hover capability only realized during flight         test entries. The first phase was test number T589 and
+testing (Ref. 32). Observations by personnel operating         took place in 2011, and the second entry was test
+close to a rotorcraft hovering IGE note an unsteady,           number T613 and occurred in 2014. Both tests were
+pulsating nature of the resulting outwash and radial wall      performed using a model of a generic transport fuselage
+jet that is not at a steady n-per-rev frequency, yet there     coupled with a rotor that was relatively large compared
+is little experimental data that demonstrates this,            to the majority of historical downwash/outwash tests
+limiting its adaptation into prediction codes. Also, while     that have been conducted using a rotor model. A
+multiple data sets exist for both full scale and model         number of different experimental measurement
+scale tests, they generally lack the broad                     techniques were performed throughout the duration of
+parameterization that is crucial to understanding the          the tests, primarily in an effort to quantify the outwash
+effects that individual rotor parameters have on the           velocities at various heights and radial locations around
+rotor wake characteristics.                                    the ground plane for different hover conditions. Also
+                                                               measured were pressures on the ground plane and
+The prediction models are used for a number of tasks           fuselage download values. While some data from T589
+throughout the evolutionary stages of design of a              will be included, the focus of this paper will be the
+rotorcraft. In the initial design stage, a full parametric     outwash results obtained during T613.
+model could be used to predict the rotor performance
+of a design throughout the entire flight regime, both IGE      Description of the Model
+
+and OGE, based on a number of design inputs. Accurate The testing was conducted in NASA LaRC's Rotor Test
+
+prediction models are necessary to determine, in the Cell (RTC), a large chamber measuring 40 ft wide, 68 ft
+
+absence of flight testing, if and where safe operating long and 43 ft tall that is part of the 14- by 22-Foot
+
+locations exist for personnel working underneath the Subsonic Tunnel facility. The test used the Army's
+
+aircraft during low-altitude hover. As some of the General Rotor Model System (GRMS), a rotor drive
+
+designs of the aircraft that are part of the Army's Future system that is able to be fully contained within a
+
+Vertical Lift program exhibit relatively high disc loadings, fuselage. As described by Murrill (Ref. 34), the system
+
+                                                            3
+uses two 75 hp (55.9 kW) water-cooled electric motors           of 270° with a window inset in the cart used for
+capable of driving a rotor with a diameter up to 13.1 ft.       obtaining pressure sensitive paint measurements on the
+By design, the GRMS dynamically decouples the model             blade. The cart had a surface measuring approximately
+support hardware from the rotor drive system through            20.0 ft (3.61R) long and 21.33 ft (3.85R) wide, and the
+the use of pitch and roll spring-damper systems, which          lengthwise distance between the center of the rotor and
+lowers the possibility of encountering ground resonance         the front edge (at the 180° azimuth) was 10.75 ft
+during testing. Two internal six-component strain gauge         (1.94R). A diagram of the test setup in the RTC is
+force and moment balances enable the independent                presented in Figure 3, while Figure 4 shows an image of
+measurement of rotor and fuselage aerodynamic loads,            the test setup with the model at a rotor height of 1.14
+a measurement that cannot be made during flight                 z/R.
+testing. Specifically, NASA's MK XXXA balance was used
+to measure rotor loads during both tests, while the 748         Description of the Testing
+and 1630B balances were used to measure the fuselage
+loads during T589 and T613, respectively. The balance           A joint NASA and U.S. Army test group worked
+specifications are given in Table 1.                            collectively throughout the duration of the tests in order
+                                                                to complete the test objectives. The first entry, T589,
+The GRMS was installed using a sting-mounted                    involved Particle Image Velocimetry (PIV) and pressure
+configuration, employing a dogleg adapter that was              sensitive paint measurements as well as fluorescent oil
+enclosed in the fuselage to attach to a long support            flow visualization on the ground plane. The majority of
+sting. The sting was mounted in a cantilevered manner           T613 involved the measurement of the rotor outwash
+to the movable mast installed in a facility model cart.         velocity profile using a rake consisting of nine multi-hole
+The distance from the center of the mast to the rotor           pitot-static probes mounted in an aerodynamic fairing
+hub center was approximately 29 ft (5.25R). The model           and installed on a remotely-operated traverse. A
+cart was powered such that the vertical mast supporting         photograph of this technique is provided in Figure 5.
+the sting could raise, lower and pitch, permitting non-         The probes were conventional, straight, seven-hole
+dimensional rotor height values between 0.872 and               probes and were calibrated by the manufacturer. Per
+2.093 z/R to be achieved while holding the rotor disk           the manufacturer's specifications, the average angular
+parallel to the surface. During T613, the sting included        accuracy is less than one degree, the average velocity
+a roll adapter that enabled the entire model to roll and        accuracy is ±3.28 ft/s, and the probes have a 70° cone of
+was the first time in this facility that a rotorcraft model     acceptance from the probe tip. The nine instruments
+had been used in conjunction with this adapter. Given           were distributed vertically along the rake and were
+that this was a new setup, extensive forced vibration           more finely spaced along the lower half of the rake
+testing was performed prior to the rotor testing to             where it was expected that the maximum flow velocities
+ensure ground resonance frequencies would be                    would occur. Actual probe locations were at vertical
+avoided.                                                        heights (h) of 0.042, 0.094, 0.26, 0.43, 0.59, 0.76, 1.09,
+                                                                1.43, and 1.93 ft, or non-dimensionalized using the rotor
+A four-bladed fully articulated hub with a 5.54 ft rotor        radius (h/R), at heights of 0.0075, 0.017, 0.047, 0.077,
+radius (R) was used for this test. The rotor was operated       0.107, 0.137, 0.197, 0.258, and 0.348. Each of the seven
+at 1150 RPM, giving a tip velocity of 667 ft/s (Mach 0.58),     ports on the probes were plumbed to miniature
+similar to that of a full scale rotorcraft. The blades          piezoresistive unsteady pressure transducers to enable
+possessed -14° of linear twist and represented an               dynamic measurement capability so that unsteady flow
+advanced, modern rotor using RC-series airfoils.                behaviors in the outwash and well jet region could be
+Additional details on the rotor can be found in Refs. 35        measured along with the means. An unsteady
+and 36. The fuselage shell was the NASA ROBIN-Mod7              calibration was used to quantify the effect that the short
+fuselage, an analytically-defined helicopter fuselage           section of tubing had on the transducer frequency
+model that has been used in numerous prior tests and is         response.
+meant to represent a generic transport aircraft. Greater
+detail of the fuselage geometry can be found in the             A row of piezoresistive unsteady pressure transducers
+publications by Schaeffler et al. (Refs. 37 and 38).            were installed in the surface of the ground plane to
+                                                                record static and dynamic ground pressures along the
+A second model cart centered laterally under the model          surface. These were installed along the 270° azimuthal
+rotor hub was utilized as the ground plane.                     () line every 0.25 r/R, with a total of eight transducers
+Longitudinally, the rotor hub was located closer towards        installed from 0 r/R to 1.75 r/R. These locations are
+the rear edge in order to align the blade at an azimuth         shown in Figure 3 as the blue circles.
+
+                                                             4
+A variety of traverse survey schedules were used for the        former starting at 1.0 r/R and taking data with a spacing
+different traverse azimuth locations, rotor heights and         of around 0.1 r/R, and the latter starting at 1.25 r/R and
+thrust conditions. Thrust was held with an average              taking data with a spacing of 0.05 r/R. According to
+standard deviation of 0.61% of the target thrust value,         Bradshaw's work with an impinging jet (Ref. 17), the wall
+while the rotor height was held with an average                 jet is typically not fully developed until a radial station of
+standard deviation of 0.07% of the target. Four total           3.2R (referenced against the radius of the jet at
+thrust conditions were utilized throughout the test,            impingement and not at its virtual origin) with only slight
+although not all thrust and rotor height combinations           changes in the velocity profile beyond that distance.
+were tested. A summary of the thrust coefficients (CT)
+used during this testing and the respective values of the                     Results and Discussion
+blade loading coefficient (CT/) and the rotor disk
+loading (DL) is shown in Table 2. The test matrix for T613      The recorded data included the outwash velocities and
+is given in Table 3, while Table 4 gives the specifics for      directions (during T613) as well as balance data, fuselage
+the different traverse survey schedules. Initially, the         static pressures, motor parameters, rotor parameters,
+measurements were taken at radial locations from 0              operating temperatures, and a number of other key
+(directly under the rotor center) out to 1.6 r/R, generally     values. The outwash velocity profile data were obtained
+with 0.1 r/R spacing (Schedule A). Measurements at 0            from a total of 75 individual runs and over 1300 static
+and 0.25 r/R were not taken for the lowest rotor height         and dynamic data points during T613. The static data
+due to clearance issues underneath the fuselage                 points are the mean values taken from a thirty second
+(Schedule B), and some runs at 270° azimuth stopped at          record, during which the rotor underwent 575
+an r/R of 1.5 before it was determined that the traverse        revolutions. While dynamic outwash data was obtained,
+could safely go to 1.6 (Schedule C). Some higher                it will not be presented in this paper, and the focus is on
+resolution runs were performed taking measurements              the mean data obtained during T613.
+at more radial stations, with Schedule D taking data
+every 0.05 r/R from 0.5 to 1.6 r/R, while Schedules E and       Thrust Augmentation
+F (for the lowest hover height) were more resolved only
+from 0.7 to 1.3 r/R, which was generally where the              The thrust augmentation gained from operating a
+highest velocities and forces were observed. A few              rotorcraft within ground effect has historically been
+variations of Schedule D were performed with the probe          shown by plotting the thrust (T) normalized by the OGE
+rake raised a small margin (1 to 2.9 in) and/or inverted        thrust value (T) versus rotor height. This also helps to
+(resulting in the more refined probe region being               determine the boundary between IGE and OGE, which
+located on the top half of the rake) in order to                has generally been accepted as being between three and
+investigate the outwash region for one specific thrust          four rotor radii from the ground surface to the rotor hub.
+and rotor height condition more thoroughly. Although
+measurements were taken directly underneath the                 Figure 2 illustrates this thrust augmentation, presenting
+rotor disk with the probe rake, these will not be               data from a number of model tests and flight tests
+presented as the flow vectors at radial stations less than      (shown as the various symbols, from Refs. 5-7 and 22-
+1.0R were likely outside of the 70° cone of acceptance of       29) and empirical models based on experimental data
+the probes and thus not an accurate representation of           (solid lines, from Refs. 24-25 and 30-31). The orange
+the flow for those locations.                                   diamonds indicate the results from the current test
+                                                                effort, T613. As described earlier, ground effect causes
+A ground plane extension was added to the front of the          a change in the power required for a given rotor thrust
+cart ( = 180°) midway through T613 in order to                  with a change in rotor height. However, throughout the
+measure the outwash at a radial location farther out            duration of this testing, CT was matched between runs
+than 1.6 r/R, a location at which the wall jet is still         at the different rotor heights instead of the power
+developing. This extension allowed the rotor outwash            coefficient (CP). Thus, in order to determine the thrust
+to develop out to a radial location of approximately 2.66       augmentation at different rotor heights, a second-order
+r/R, and is shown in the diagram in Figure 3. A                 polynomial fit was applied to the data at each rotor
+photograph showing the extension can be seen in Figure          height to solve for CT as a function of CP. All of the curve
+6, with the extension identifiable as the lighter part of       fits have an average R2 value of 0.9999 and were used in
+the ground plane (prior to being painted) in front of the       conjunction with the OGE data from T589 (OGE data was
+model. Using this cart extension, Schedules G and H             not obtained during T613) in order to populate the T613
+were able to take measurements out to 2.6 r/R with the          points in Figure 2. Note that these points fall under all
+                                                                four of the prediction curves, except for some of the
+                                                                points at the highest rotor height. Many of the data
+
+                                                             5
+points are under the 1.0 limit of augmentation                  with an increase in rotor height. This could be due to
+(especially at higher values of CP and rotor height), which     the resolution of the measurements, as pressure taps
+would incorrectly indicate slight performance gains due         were only installed every 0.25 r/R, and with the peaks
+to being OGE. It is expected that this is a result of using     indicated at 0.5 r/R for the case at 2.09 z/R and 0.75 r/R
+data from T589 for the OGE values as the tests were             for the other two heights, it is likely that the true peak
+separated by a time period of more than three years,            falls somewhere within the region between 0.5 and 0.75
+during which some slight changes were made to the               r/R. For the high thrust condition, the peak remains
+GRMS and setup.                                                 constant at 0.75 r/R, but again is dependent on the
+                                                                resolution of the measurement location. Both sets of
+Static Ground Pressures                                         curves from the T613 data show that the peak
+                                                                magnitude increases with increasing height, which is
+Figure 7 shows the static ground pressures (p),                 again counter to what the data from Fradenburgh
+normalized by DL, versus the non-dimensional radial             indicates.
+measurement location (r/R) for different height ratios
+and thrust conditions. These are compared to historical         Also observable in Fradenburgh's data is that for low
+data taken from Fradenburgh at multiple height ratios           rotor heights under 1.0 z/R, there is a region of negative
+and a single thrust condition (Ref. 6) and Bolanovich at a      pressure on the surface directly underneath the rotor
+single height ratio and thrust condition but two different      hub center. Reference 6 indicates that this region is
+measurement azimuths (Ref. 9). It is worth noting that          likely due to the presence of a strong vortex on the
+Fradenburgh's measurements were taken using an                  vertical centerline and that it was unknown if the
+untwisted 2-bladed rotor with a radius of 1 ft, while           presence of a fuselage or other object underneath the
+Bolanovich's measurements were obtained using a full            rotor would eliminate this trend. While the setup for
+scale 3-bladed rotor with a 37.5 ft radius and blade twist      T589 and T613 included a fuselage, the dimensions only
+of -8°. Both of these rotors were isolated, although            permitted testing down to a rotor height of 0.872R, and
+Bolanovich's large whirlstand was located directly              the rotor heights in Ref. 6 that display this negative
+underneath the rotor, and no indication is given as to          pressure (0.5R and 0.2R) are highly unlikely to be
+how tightly spaced the static pressure measurements             encountered by actual rotorcraft (Ref. 32). The T613
+were taken.                                                     static pressure data was furthermore only obtained
+                                                                down to a height of 1.5 z/R, so all observed pressures
+Regardless of rotor thrust or height, the pressure ratio        underneath the hub center were positive.
+(p/DL) peaks at a value underneath the rotor disk
+between 0.6 and 0.8 r/R for the T613 data. Fradenburgh          Fuselage Download
+found similar peaks occurring just shy of the rotor disk
+edge, while Bolanovich's curves show multiple peaks             Figure 8 shows the average fuselage percent download
+underneath the disk beginning around 0.5 r/R. All               values versus the rotor height ratio z/R for cases from
+measurements aside from the curve at  = 0° from Ref.            T589 and T613. At 0° pitch and roll, a positive download
+9 show that the pressure ratio approaches 0 at a radial         is acting on the fuselage opposite of the rotor lift vector.
+station outboard of 1.75. The low thrust curves from            The percent download is calculated from dividing the
+T613 show a much larger effect of rotor height on the           download by the total lift, which is approximately the
+behavior of the curve, especially for heights of 1.79 and       download subtracted from the rotor thrust. Each point
+2.09, than the high thrust condition.                           on the plot represents the average from several static
+                                                                data points for multiple runs at each specific rotor
+True comparison to the results from Fradenburgh and             height/thrust combination. The use of the percent
+Bolanovich is difficult to make since the hover conditions      download normalizes the data for small variations in CT.
+(rotor height and thrust) differ, but the most similar          The vertical error bars shown for each point indicate the
+cases are the Fradenburgh curves at height ratios of 1.0        maximum and minimum static readings for the
+and 2.0 z/R and 0.007 CT and the T613 runs at 0.006 CT.         respective measurement during the runs at each
+The curves from the T613 data are similar in nature to          condition (around 15 points), and are not the maximum
+the Fradenburgh curves, although there are some                 and minimum readings from dynamic data during a
+differences. The radial location of the peak static             single dynamic data point. With a lower normal force
+pressure ratio moves gradually outward as the rotor             range and increased accuracy for the 748 balance used
+height ratio increases for Fradenburgh's data (from 0.8         in T589 versus the 1630B balance used in T613 (see
+r/R at the low height to 0.9 r/R at the highest height) but     Table 1), there is greater uncertainty in the download
+the T613 data displays the reverse trend for the low            data obtained during the most recent test, evidenced by
+thrust condition with the peak location moving inward
+
+                                                             6
+the relative size of the error bars for the different tests, at a radial station around 1.5 r/R. Flight test data from
+
+especially at the higher rotor heights.                          Harris et al. on the CH-53E, obtained using multi-axis
+
+The relatively linear relationship between rotor height          ultrasonic anemometers, also showed maximum
+and fuselage download can be observed, and the                   average outwash velocities at the same conditions
+gradient is slightly less steep as the thrust is increased.      (rotor height of 1.0R and radial station of 1.5 r/R) around
+Note that, as these are percent download values, the             2.1Vh, regardless of thrust (Ref. 14). However, again
+figure is not indicating that the actual download values         using anemometers, maximum average measured
+are decreased for the increasing thrust values, but that         outwash velocities at 1.0 z/R and 1.5 r/R were 1.9Vh for
+the magnitude of the download relative to the increased          the HH-60H (Ref. 40) and V-22 (radially outboard parallel
+lift decreases as thrust is increased. A fascinating             to the wing, Ref. 41), and around 1.7Vh for the CH-47D
+observation is the existence of negative percent                 (Ref. 16).
+
+download values at the lowest rotor height for the T613 Also observable is the high-velocity region in the wall jet,
+
+data for both thrust conditions, which indicates a total especially at the lowest rotor heights, visible as the
+
+lifting force acting on the fuselage at this height. This orange pocket extending to a maximum height around
+
+could be due to the fountain effect that occurs from the 0.15 h/R at 1.5 r/R (for the 0.87 z/R case). By around
+
+recirculation underneath the fuselage at low hover 1.75 r/R, all of the velocity vectors are parallel to the
+
+heights, although further investigation of the flow ground surface for all rotor heights, and slightly more
+
+characteristics in this region are required for certainty. inboard as the rotor height increases. The high-velocity
+
+Also observable are the differences between the region in the wall jet is proportionally taller at the lower
+
+individual tests as T589 shows marginally higher rotor heights, and by a rotor height of 2.09R, the high-
+
+measured percent download values for the same rotor velocity region has largely dissipated. Notable is the
+
+thrusts.                                                         area of quiescent flow outside of the boundary of the
+
+Mean Outwash Velocities                                          rotor wake and its changes with rotor height. This is
+                                                                 visible as the blue, zero radial velocity region on the top
+The primary goal of this downwash/outwash test effort            of each plot. The rotor wake is more contracted at the
+during T613 was to measure the outwash velocity (Vr)             lower rotor heights and expands as the rotor height is
+profiles at different radial (r/R) and azimuthal ()              increased.
+locations for various hover conditions. This section
+presents some of the mean outwash velocities that were           The related outwash velocity profiles with velocities
+measured and discusses the effects that different                non-dimensionalized are shown in Figure 10, with the
+parametric changes of the model have on the outwash              symbols indicating the heights at which the
+behavior.                                                        measurements were taken. Apparent in this figure is
+                                                                 that the shape of the velocity profile of the wall jet
+Effect of Rotor Height                                           varies, as inboard the profile is almost uniform vertically
+
+A comparison of the radial outwash velocity data at five for all rotor heights. By 1.25 r/R, however, the profile
+
+different rotor heights is presented in Figure 9, with the transitions to have a high-velocity region, which is itself
+
+measurements taken at an azimuth of 180° and with the almost uniform, spanning to a height of 0.15R. The peak
+
+ground extension in place. The velocity has been non- velocity gradually increases, and the maximum velocity
+
+dimensionalized using the average hover inflow velocity occurs around a radial station between 1.7 and 1.8 r/R
+
+Vh, calculated from momentum theory assuming a regardless of rotor height. The low rotor heights tend to
+
+uniform inflow and the averaged rotor thrust conditions have the peak velocity concentrated low to the ground
+
+during the associated runs. Non-dimensionalizing the at a height of about 0.02R, while the highest rotor height
+
+data this way has been done in past outwash displays peak velocities higher up, closer to 0.08R. This
+
+measurement tests (e.g., Refs. 3 and 39) and enables is important as the vertical location of the peak force,
+
+more direct comparisons to other model tests and flight and not solely its magnitude, affects the response of
+
+tests to be made.                                                personnel operating within the vicinity of outwash (Ref.
+
+Evident in these plots is that the maximum velocities in         14) as this location affects the strength of the
+the wall jet are nearly twice the hover inflow velocities        overturning moment. The velocity trend is reversed
+at the lowest rotor height. In Ref. 3, in which the              above 0.15R for radial stations outboard of 1.25R, with
+researchers used PIV to observe the wake of a small-             the higher rotor heights having greater outwash
+scale (0.282 ft radius) rotor, at a rotor height of 1.0 z/R,     velocities than the lower heights. Therefore, even
+the maximum average outwash velocities exceeded 2Vh              though the forces decrease as the rotor height is
+                                                                 increased, the ease of working within the outwash could
+
+                                                              7
+be more difficult at the higher rotor heights than the          of the mean outwash for the azimuths extending over
+lower ones, depending on the resulting outwash velocity         the nose of the model is likely due to the presence of the
+profile.                                                        fuselage, as the region from 240° to 330° has roughly
+                                                                only the root cutout section of the rotor disk directly
+Effect of Rotor Thrust                                          above the fuselage. Visible at radial stations past, and
+                                                                including, 1.2 r/R, the velocity profiles in this region tend
+Shown in Figure 11 is a comparison of the mean radial           to agree well with one another. At 1.2 r/R, the velocity
+outwash velocities and vectors at three different rotor         peaks around 1.5Vh at a height of 0.2R, reaching a
+thrust coefficients (0.006, 0.008 and 0.009) at a constant      maximum velocity of 1.8Vh at 1.6 r/R with the height
+rotor height of 1.140R. The velocities were again taken         dropping to around 0.1R. At 360° , the rotor wake
+at an azimuth of 180° and are presented in engineering          boundary is much more contracted than at the other
+units of ft/s without being non-dimensionalized, as             measurement azimuths. Correspondingly, the velocity
+doing so minimizes the thrust dependency on the                 profiles also show some contraction as the peak
+plotted velocities.                                             velocities are located at a lower height than for the
+                                                                other azimuths. This azimuth directly under the tail and
+ The direct comparison of rotor thrusts makes clear the         sting shows a higher peak velocity, approaching 1.9Vh at
+interdependence of rotor thrust on the wall jet velocity        the 1.6 r/R station and close to 0.02 h/R. As discussed
+profile. However, the thrust does not significantly affect      earlier, the wall jet is still developing at 1.6 r/R with the
+the height or shape of the rotor wake as all three thrust       maximum velocities experienced around 1.7 r/R (at 180°
+conditions share a similar wake boundary shape, with            azimuth), so comparisons regarding the true peak
+the quiescent region moved slightly inboard as the              velocity values and radial locations of these cannot be
+thrust decreases. The thrust does affect the duration of        made.
+the high-velocity area inside the wall jet. For the low
+thrust case, the wall jet is fully developed and has            This seems to concur with past results, as historical flight
+reached a constant velocity with respect to height above        tests of a single main rotor airframe have indeed shown
+the surface by the final measurement location at 2.6 r/R.       an azimuthal dependence on the outwash
+However, for the higher thrust conditions, the region           characteristics (e.g., Refs. 14-16), while isolated rotor
+with high velocities inside the wall jet continues farther      tests have not investigated the change in wake with
+out past the 2.6 r/R station, although the velocities in        respect to the measurement azimuth. However,
+this region are decreasing.                                     Donaldson et al. did observe that for an isolated jet
+                                                                impinging on a surface, there was a lack of any
+Effect of Measurement Azimuth                                   significant dependence of the azimuth on the behavior
+                                                                of the wall jet, which they attributed to being a result of
+A comparison of the mean radial non-dimensionalized             the turbulent mixing that governs the flow (Ref. 42). The
+outwash velocities and velocity vectors at different            azimuthal dependence likely arises, or is at least
+azimuthal locations is shown in Figure 12 for the rotor at      amplified, by the presence of the fuselage in the
+1.140R and at a CT of 0.008, while Figure 13 shows the          downwash and should be investigated further either
+related non-dimensionalized velocity profiles at select         experimentally or computationally.
+radial stations. These measurements were taken
+without using the extension to the ground plane, as that        Effect of Model Roll Angle
+would have permitted measurements at radial stations
+past 1.60 r/R only at the 180° and 210° azimuths.               Figure 14 presents the mean radial non-dimensionalized
+Examining the figures, the outwash measurements at              outwash velocities and velocity vectors at a constant
+the 180° and 210° display similar behaviors. Comparing          rotor hub height of 1.140R and azimuth measurement
+the contours for these two azimuths, the high-velocity          location of 270° for different model roll angles ().
+region in the wall jet has a distinct vertical formation at     Figure 15 shows the corresponding non-dimensionalized
+1.25 r/R and height of about 0.1R at 1.6 r/R. The velocity      velocity profiles at select radial locations. Positive roll
+contours fall very near to one another for all radial           indicates a clockwise angle from the pilot's perspective,
+measurement locations.                                          so at 270° azimuth the rotor tip would be higher for
+                                                                positive roll and lower for negative roll. For comparison
+Progressing around the rotor azimuth, the rotor wash at         purposes, results from a single case at a rotor height of
+the four planes evaluated between 240° and 330°                 0.965R and 0° roll are included. This is the height at
+exhibit comparable behaviors. The start of the high-            which the location of the rotor tip at 270° azimuth would
+velocity region is more wedge-shaped, starting to form          be the same as that for a roll angle of -10° at rotor height
+around 1.15 r/R, and also has a higher thickness at 1.6
+r/R, extending up close to 0.15R. The reduced strength
+
+                                                             8
+of 1.140R when considering the blade coning angle.              (around 1.95Vh), the -10° case peaks earlier (at 1.5 r/R)
+Given that the measurements were taken at an azimuth            and has a much shallower profile arising from the
+of 270°, the ground plane extension was not utilized for        contraction. The wall jet for the 10° case is not fully
+this investigation.                                             developed by the last radial measurement station of 1.6
+                                                                r/R. The rotor tip at a 270° azimuth for -10° roll, with
+At -10° roll, the rotor wash is more contracted with a          flapping accounted for, is at a height of approximately
+wake boundary height around 0.27R at 1.6 r/R, much              0.7 h/R. It is interesting to note that decreased wall jet
+lower than the level case at the same rotor hub height          velocities observed in Ref. 3 for heights below 0.75 z/R
+(0.32R) and close to the level case at the same rotor tip       do not appear to apply when only part of the rotor disk
+height (0.29R). The high-velocity region of the wall jet is     is below that threshold. This investigation demonstrates
+correspondingly moved much farther inboard and                  that roll does not simply simulate a change in the rotor
+shaped differently, forming with a sharp edge around            height for a given azimuthal location, but also introduces
+1.05 r/R as opposed to having an angled edge with a             a contraction/expansion in the wall jet depending on roll
+formation beginning around 1.2 r/R for the level cases          direction and region of interest, leading to lower
+(at both 0.965 and 1.140 z/R). The high-velocity region         maximum velocities located more outboard for positive
+is also more contracted, having a lower maximum height          roll and higher maximum velocities located farther
+than the level cases. The peak average velocity is              inboard for negative roll.
+reached farther inboard as well, occurring around 1.5
+r/R versus around 1.7 r/R for the level case, although the      PIV Comparison of Mean Outwash Velocity
+latter was at 180° azimuth (Figure 10).
+                                                                Particle Image Velocimetry data was obtained by
+Working the other direction, at positive 10° roll, the          researchers from LaRC's Flow Physics and Control
+high-velocity region begins forming around 1.5 r/R,             Branch and Advanced Measurements and Data Systems
+much farther out than for the same condition at a level         Branch during T589. The data presented was taken at a
+hover. The observable maximum velocities at this                rotor height of roughly 1.14R and average CT of 0.008,
+positive roll angle are significantly lower when                and the region of interest was in the 270° azimuthal
+compared to the same condition at a level hover in the          plane from 0.9 to 1.9 r/R at heights up to 0.35R. Data
+limited region of measurement. Velocities peak at               from a height of 0R to 0.02R has not been included due
+approximately 1.6Vh at a radial station of 1.6 r/R and          to flare off of the model cart affecting the results
+height of 0.12 h/R for the 10° rolled case versus the same      obtained close to the surface. The PIV data presented
+values of 1.8Vh at 1.6 r/R and height of 0.05 h/R for the       was averaged from seven sets of 100 image pairs, taken
+level case. At 270° azimuth, the rotor tip is at a height       with the rotor phase locked at a rotor azimuth of 295°
+of approximately 1.3 h/R when taking the coning angle           and using a pulse separation of 100 s.
+into account. With the linearity of the rotor wash
+behavior for rotor heights above 0.75R, one would               Figure 18 presents a comparison of the mean outwash
+expect the outwash behavior to fall between that for            velocities (again non-dimensionalized by Vh) obtained
+rotor heights of 1.14 and 1.5 z/R if rolling the model only     from PIV (shown at the top) to numerous data sets
+had the effect of essentially changing the rotor height at      gathered using the multi-hole probe rake at similar
+a specific azimuth. Looking back at Figure 9 and Figure         conditions, with the first set at 270° azimuth for a direct
+10 (although at 180°), this would have the high-velocity        comparison and the last two sets at 180° azimuth for
+region forming with a vertical edge around 1.25 r/R for         comparison to a wider radial station. Figure 19 shows
+a comparable rotor tip height.                                  the mean non-dimensionalized velocity profiles at
+                                                                different radial locations for the PIV and probe rake data
+The effect of the roll angle was also investigated at the       acquired at the same measurement azimuthal location.
+lowest rotor height of 0.872R. Shown in Figure 16 are           It should be noted that two artifacts appear in the PIV
+the non-dimensionalized velocity contours and                   contour (one on the boundary of the high-velocity
+associated velocity vectors at 270°  for different model        region at approximately 1.6 r/R and the other near the
+roll angles. Again visible for the negative roll is the         surface at 1.9 r/R) are due to the laser light being
+stronger contraction of the rotor wake, with the                scattered off of an object in the background. This is also
+boundary more than 30% lower at 1.6 r/R when                    what causes the sharp discontinuity in the velocity
+compared to the no roll case, and the movement                  profile for 1.6 r/R around a height of 0.14R in Figure 19.
+inboard of the high-velocity region. Figure 17 shows the        While the measurements taken using the different
+related velocity profiles for these three cases. While the      techniques show similar features and overall behavior,
+maximum velocities for the -10° and 0° cases are similar        there are some dissimilarities that appear, These should
+
+                                                             9
+be expected given that the PIV data was obtained with          loads and ground static pressures were recorded as well.
+the rotor phase locked, whereas the probe rake data            The following can be concluded from this work:
+was averaged over all rotor azimuths during 575 rotor
+revolutions.                                                   1. Static ground pressures were obtained for the three
+                                                                    highest rotor heights and showed static pressure
+Comparing the PIV data to the probe rake data at 270°,              peaks underneath the rotor disk between 0.6 and
+the PIV phase-locked data show a much more                          0.8 r/R, agreeing with past measurements by
+contracted wake boundary and an earlier formation of                Fradenburgh under similar conditions (Ref. 6).
+the high-velocity region. At 1.6 r/R, the farthest
+outboard measurement obtained using the probe rake             2. Fuselage download measurements from T589 and
+at 270°, the rotor wake boundary exists around 0.3R                 T613 indicated a linear relationship between rotor
+high, whereas the PIV displays the same boundary at                 height and fuselage download for both the high and
+0.24R. PIV shows the formation of the high-velocity                 low thrust cases. At the lowest rotor height and
+region occurring more inboard, with velocities around               regardless of thrust, there is a total lifting force
+1.5Vh beginning near 1.1 r/R 0.2R high, while these                 acting on the fuselage, possibly as a result of the
+velocities appear about 1.25 r/R for the probe rake data.           fountain effect in the recirculation region, although
+The maximum velocities in the PIV data appear to be                 more detailed flow measurements are required to
+higher for the same radial station when compared to the             be certain.
+mean probe rake data, with velocities approaching
+1.95Vh, while the probe rake data show maximum                 3. The expected dependence of the outwash wall jet
+velocities around 1.8Vh. The height location of the peak            velocity from the rotor height was observed. The
+velocity varies, as the greater contraction shown by the            formation location of the high-velocity region in the
+PIV data causes the peak velocity to occur at a lower               wall jet moved farther outboard as rotor height
+height.                                                             increased. Peak mean velocities occurred at radial
+                                                                    stations between 1.7 and 1.8 r/R. At radial stations
+A direct comparison of the PIV data at 270° azimuth to              1.5 r/R and outboard, all rotor heights have
+the probe rake data at 180° is more difficult to make. As           matching outwash velocities approximately 0.15R
+was noted previously, there appears to be an azimuthal              high. Maximum non-dimensionalized velocities
+dependence on the rotor wake due to fuselage                        with respect to Vh approach 2.0.
+interference, so it should be expected that the PIV data
+from 270° would exhibit features that are slightly             4. Thrust does not appear to affect the location of the
+different than those for velocity measurements taken at             IGE rotor far wake boundary, unlike rotor height,
+180° in addition to the differences already described.              but does affect the extent of the high-velocity
+The PIV data shows that the high-velocity region at 1.9             region inside the wall jet.
+r/R is approximately 50% of the total wall jet thickness,
+while both cases from the probe rake data at 180°              5. Comparison of outwash profiles taken at different
+azimuth show a proportionally shallower high-velocity               azimuthal locations showed that, while similar in
+region at the same radial station, which is about 30% of            nature, there was an observable difference in mean
+the total thickness.                                                profiles for azimuthal locations extending over the
+                                                                    fuselage compared to those extending from the side
+            Summary and Conclusions                                 of the model. Given that past tests have shown a
+                                                                    lack of azimuthal dependence for isolated rotors
+A comprehensive characterization of the outwash of a                and impinging jets, this is likely due to the presence
+model scale rotorcraft in hover was conducted during                of the fuselage.
+joint U.S. Army and NASA testing at NASA LaRC's 14- by
+22-Foot Subsonic Facility's RTC over the course of two         6. Rolling the model changed the shape of the high-
+entries that are part of a broader test effort. Velocity            velocity formation region and depending on roll
+profiles were measured at various azimuthal and radial              direction either contracted or expanded the rotor
+locations with the model at different heights, thrust               wake boundary. The roll investigation showed that
+conditions, and roll angles and included both mean and              rolling did not simply simulate a change in rotor hub
+dynamic data, while only the mean data is presented in              height for a given rotor azimuthal location.
+this paper. Other key operating parameters and
+measurements such as rotor and fuselage aerodynamic            7. Comparisons to PIV data acquired during T589 were
+                                                                    made and indicate some differences in the rotor
+                                                                    wake shape and wall jet velocity profile. The phase-
+                                                                    locked wake boundary is much more contracted for
+                                                                    the PIV measurements and displays a higher-
+                                                                    velocity wall jet for the same radial station.
+
+                                                           10
+      Acknowledgements                                     10  Harris, D.J., and Simpson, R.D., "Final Report:
+                                                               Downwash Evaluation under the U. S. Army Heavy
+The authors would like to thank the members of AFDD            Lift Helicopter Rotor," Naval Air Test Center
+                                                               Technical Report No. SY-17R-76, March 1976.
+JRPO for their guidance and support throughout the             O'Bryan, T.C., "An Investigation of the Effect of
+                                                               Downwash from a VTOL Aircraft and a Helicopter in
+duration of this test effort and publication. Also, this 11    the Ground Environment," NASA Technical Note D-
+                                                               977, October 1961.
+work would not have been possible were it not for the          Stephenson, J.H., "Comparative Downwash and
+                                                               Simulated Forest Rescue Tests of the HH-3E, HH-
+professional staff of NASA's 14x22 tunnel to aid in            53B and the XC-142A Aircraft," Air Force Avionics
+                                                               Laboratory Technical Report AFLC-WPAFB-FEB 68
+experimental set up, rotor maintenance, test                   145, December 1967.
+                                                               Patton, W.G., and Simpson, R.D., "Investigation of
+operations, and data acquisition and reduction.            12  SH-3/HH-3 Helicopter Downwash Environment;
+                                                               First Report (Final)," Naval Air Test Center Technical
+                  References                                   Report No. ST-197R-71, September 1971.
+                                                               Harris, D.J., and Simpson, R.D., "Final Report: CH-
+1 Leishman, J.G., Principles of Helicopter                     53E Helicopter Downwash Evaluation," Naval Air
+                                                               Test Center Technical Report No. SY-89R-78, August
+Aerodynamics, 2nd Edition, Cambridge University                1978.
+                                                               Polsky, S., and Wilkinson, C.H., "A Computational
+Press, New York, New York, March 2006, pp. 257- 13             Study of Outwash for a Helicopter Operating Near a
+                                                               Vertical Face with Comparison to Experimental
+262.                                                           Data," AIAA Modeling and Simulation Technologies
+                                                               Conference, Paper No. AIAA-2009-5684, Chicago,
+2 Glauert, M.B., "The Wall Jet," Journal of Fluid              Illinois, 10-13 August 2009.
+                                                               Silva, M.J., "CH-47D Tandem Rotor Outwash
+Mechanics, Vol. 1, Iss. 6, December 1956, pp. 625-             Survey," Naval Air Warfare Center Aircraft Division
+                                                               Technical Report No. NAWCADPAX/EDR-2010/120,
+643.                                                       14  23 September 2010.
+                                                               Bradshaw, B.A., and Love, E.M., "The Normal
+3 Lee, T.E., Leishman, J.G., and Ramasamy, M., "Fluid          Impingement of a Circular Air Jet on a Flat Surface,"
+                                                               Aeronautical Research Council, Reports and
+Dynamics of Interacting Blade Tip Vortices with a              Memoranda No. 3205, September 1959.
+                                                               Ho, C. and Nosseir, N.S., "Dynamics of an Impinging
+Ground Plane," American Helicopter Society 64th                Jet, Part 1: The Feedback Phenomenon," Journal of
+                                                               Fluid Mechanics, Vol. 105, 1981, pp. 119-142.
+Annual Forum, 29 April-1 May, 2008.                        15  Hadziabdic, M., and Hanjalic, K., "Vortical Structures
+                                                               and Heat Transfer in a Round Impinging Jet," Journal
+4 Sydney, A., and Leishman, J.G., "Measurements of             of Fluid Mechanics, Vol. 596, 2008, pp. 221-260.
+                                                               Rubel, A., "Inviscid Axisymmetric Jet Impingement
+Rotor/Airframe Interactions in Ground Effect Over a            with Recirculating Stagnation Regions," AIAA
+                                                               Journal, Vol. 21, No. 3, March 1983, pp. 351-357.
+Sediment Bed," American Helicopter Society 69th                Johnson, W., "NDARC: NASA Design and Analysis of
+                                                               Rotorcraft," NASA Technical Publication No.
+Annual Forum, Phoenix, Arizona, 21-23 May 2013.                NASA/TP-2009-215402, December 2009, pp. 87-89.
+                                                               Knight, M., Hefner, R. A., "Analysis of Ground Effect
+5 Koo, J., and Oka, T., "Experimental Study on the             on the Lighting Airscrew," NACA TR 835.
+                                                               Washington, D.C., December 1941.
+Ground Effect of a Model Helicopter Rotor in 16                Schoppe, G., "Standschubprüfungen mit der
+                                                               Modell-Hubschraube und Vorversuche mit der
+Hovering," Translation of National Aerospace                   Modell-Hubschraube (Static Thrust Tests of the
+
+Laboratory Report NAL-TR-113, Tokyo, August
+
+1966, NASA Technical Translation TT F-13938,
+
+December 1971.                                             17
+
+6 Fradenburgh, E.A., "Aerodynamic Factors
+
+Influencing Overall Hover Performance," Advisory
+
+Group for Aerospace Research and Development
+
+Conference on Aerodynamics of Rotary Wings, 18
+
+Proceedings No. AGARD-CP-111, September 1972,
+
+pp. 7-1 to 7-11.
+
+7 Light, J.S., "Tip Vortex Geometry of a Hovering 19
+
+Helicopter Rotor in Ground Effect," American
+
+Helicopter Society 45th Annual Forum, Boston,
+
+Massachusetts, 22-24 May 1989.                             20
+
+8 Ramasamay, M., Gold, N.P., and Bhagwat, M.J.,
+
+"Rotor Hover Performance and Flowfield
+
+Measurements with Untwisted and Highly-Twisted 21
+
+Blades," 36th European Rotorcraft Forum, Paris,
+
+France, 7-9 September 2010.
+
+9 Bolanovich, M., and Marks, M.D., "Experimental 22
+
+Downwash Velocity, Static Pressure, and
+
+Temperature Distributions in Ground Effect for a
+
+75-Foot Jet-Driven Rotor," Journal of the American 23
+
+Helicopter Society, Vol. 4, No. 2, 1 April 1959.
+
+                                                       11
+     Model Helicopter Rotor and Preliminary Research          35 Noonan, K.W., "Aerodynamic Characteristics of Two
+     of the Model Helicopter Rotor)" Forschungsbericht             Rotorcraft Airfoils Designed for Application to the
+     FB275/1, Zentrale für Technisch-wissen-schaftliches           Inboard Region of a Main Rotor Blade," NASA-TP-
+     Berichtswesen über Luftfahrtforschung, translated             3009, AVSCOM-TR-90-B-005, 1990.
+     by J. Vanier, NACA, US AMC Report No. F-TS-1003-
+     RE, 10 September 1946.                                   36 Noonan, K.W., "Aerodynamic Characteristics of a
+24 Zbrozek, J., "Ground Effect on the Lifting Rotor,"              Rotorcraft Airfoil Designed for the Tip Region of a
+     Ministry of Supply Royal Aircraft Establishment,              Main Rotor Blade," NASA-TM-4264, AVSCOM-TR-
+     Technical Note No. Aero 1903, July 1947.                      91-B-003, 1991.
+25 Cheeseman, I.C., Bennett, W.E., "The Effect of the
+     Ground on a Helicopter Rotor in Forward Flight,"         37 Schaeffler, N.W., Allan, B.G., Lienard, C., and Le
+     Ministry of Supply, Aeronautical Research Council             Pape, A., "Progress Towards Fuselage Drag
+     Reports and Memoranda No. 3021, September                     Reduction via Active Flow Control: A Combined CFD
+     1955.                                                         and Experimental Effort," 36th European Rotorcraft
+26 George, M., Kisielowski, E., and Douglas, D.S.,                 Forum, Paris, France, 7-9 September 2010.
+     "Investigation of the Downwash Environment
+     Generated by V/STOL Aircraft Operating in Ground         38 Schaeffler, N.W., Allan, B.G., Wong, O.D., and
+     Effeect," US Army Aviation Materiel Laboratories,             Tanner, P.E., "Experimental Investigation of Active
+     Fort Eustis, Virginia, USAAVLABS Technical Report             Aerodynamic Load Reduction on a Rotorcraft
+     68-52, July 1968.                                             Fuselage with Rotor Effects," 32nd AIAA Applied
+27 Rabbott, J.P., Jr., "Model vs. Full Scale Rotor                 Aerodynamics Conference, Atlanta, GA, 16-20 June
+     Testing," CAL/AVLABS Symposium on                             2014.
+     Aerodynamics of Rotary Wing and V/STOL Aircraft,
+     Buffalo, New York, 18-20 June 1969.                      39 Tanabe, Y., Saito, S., Ooyama, N., and Hiraoka, K.,
+28 Landgrebe, A.J., "An Analytical and Experimental                "Investigation of the Downwash Induced by Rotary
+     Investigation of Helicopter Rotor Hover                       Wings in Ground Effect," International Journal of
+     Performance and Wake Geometry Characteristics,"               Aeronautical and Space Sciences, Vol. 10, No., 1,
+     US Army Air Mobility Research and Development                 May 2009, pp. 20-29.
+     Laboratory, USAAMRDL Technical Report No. 71-24,
+     June 1971.                                               40 Meyerhoff, C., Lake, R., and Peters, D., "H-60
+29 Lewis II, R.B., "Army Helicopter Performance                    Helicopter Rotor Downwash Wind Velocity
+     Trends," Journal of the American Helicopter                   Evaluation," Naval Air Warfare Center Aircraft
+     Society, Vol. 17, No. 2, 1 April 1972, pp. 15-23.             Division Technical Report No. SY-3R-94, 8 February
+30 Hayden, J.S., "The Effect of the Ground on                      1994.
+     Helicopter Hovering Power Required," American
+     Helicopter Society 32nd Annual Forum, Washington,        41 Lake, R.E., Clark, W.J., and Vachalek, J.R., "V-22
+     D.C., 10-12 May 1976.                                         Rotor Downwash Survey," Naval Air Warfare Center
+31 Law, H.Y.H., "Two Methods of Prediction of                      Aircraft Division Technical Report No. NAWCADPAX-
+     Hovering Performance," USAAVSCOM TR 72-4,                     98-88-RTR, 9 July 1998.
+     February 1972.
+32 Harris, F.D., "Introduction to Autogyros,                  42 Donaldson, C.D., and Snedeker, R.S., "A Study of
+     Helicopters, and Other V/STOL Aircraft, Volume II:            Free Jet Impingement, Part 1: Mean Properties of
+     Helicopters," NASA Special Publication No.                    Free and Impinging Jets," Journal of Fluid
+     NASA/SP-2012-215959 Vol. II, October 2012, pp.                Mechanics, Vol. 45, 1971, pp. 281-319.
+     142-145, 201.
+33 Tanner, P., "Photogrammetric Characterization of a
+     Brownout Cloud," American Helicopter Society 67th
+     Annual Forum, Virginia Beach, Virginia, 3-5 May
+     2011.
+34 Murrill, R.J, "Operation and Maintenance Manual
+     for the General Rotor Model System", SER-50986,
+     NAS1-12674, May 1977.
+
+                                                          12
+                            Appendix: Tables and Figures
+
+                        Table 1. Fuselage and rotor balance specifications.
+
+                                        Rotor                          Fuselage
+                                      MK XXXA
+                                                          748 (T589) 1630B (T613)
+                                        1,500
+      Normal Force (lb)                  750              1,800                  3,000
+      Side Force (lb)                    600
+      Axial Force (lb)                  6,000             1,000                  1,800
+      Rolling Moment (in·lb)           22,500
+      Pitching Moment (in·lb)           9,750             500                        800
+      Yawing Moment (in·lb)
+                                                          4,000                  7,500
+
+                                                          7,000                  10,000
+
+                                                          3,000                  4,500
+
+                     Table 2. Summary of thrust conditions utilized during testing.
+
+                                CT    CT/                 DL , lb/ft2
+                               0.004  0.038                   4.0
+                               0.006  0.058                   6.2
+                               0.008  0.077                   8.2
+                               0.009  0.086                   9.2
+
+Table 3. Probe rake traverse azimuth, run number and survey schedule for specified rotor height for T613.
+
+Rotor Height  CT        = 0°  = 180°  = 210°  = 240°  = 270°  = 300°  = 330°
+  ft z/R             Run Sch. Run Sch. Run Sch. Run Sch. Run Sch. Run Sch. Run Sch.
+
+4.83 0.87 0.006 74      B   97 F                                       84 B
+                            133 G
+
+              0.009 75  B'  98 F'                                      85 B'
+                            134 G'
+
+6.32  1.14 0.004 68     A   94 E                                       80 C
+              0.006 69  A'  130 G'                                     81 C'
+
+                            95 D'                                      82 D
+                            131 G 101 D
+              0.008 70  A   142 H                         102 D        88  D1        103  D  104 D
+                                                                       89  D2
+
+                                                                       105 D 3
+
+              0.009 71  A'  96 E                                       83 A'
+                            132 G'
+
+8.31 1.50 0.006             99 E                                       86 E
+                            135 G
+
+              0.009         100 E'                                     87 E'
+                            136 G'
+
+9.92 1.79 0.006 72      A   90 E                                       76 C
+                            137 G
+
+              0.009 73  A'  91 E'                                      77 C'
+                            138 G'
+
+11.60 2.09 0.006            92 E                                       78 C
+                            139 G
+
+              0.009         93 E'                                      79 C'
+                            141 G'
+
+                     X' is reverse of specified schedule
+
+                               * probe rake raised: 1 - 1 in; 2 - 2 in; 3 - 2.9 in and inverted
+
+                                      13
+                                      Table 4. Probe rake traverse survey schedule definition.
+
+Traverse Schedule         r/R      0 0.25 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1 1.05 1.1 1.15 1.2 1.25 1.3 1.35 1.4 1.45 1.5
+                               A  1.55 1.6 1.65 1.7 1.75 1.8 1.85 1.9 1.95 2 2.05 2.1 2.15 2.2 2.25 2.3 2.35 2.4 2.45 2.5 2.55 2.6
+                               B
+Traverse Schedule (ctd.)       C
+                              D
+                               E
+                               F
+                              G
+                              H
+
+                          r/R
+                               A
+                               B
+                               C
+                              D
+                               E
+                               F
+                              G
+                              H
+
+                                  a)      b)
+
+                                  Figure 1. Wake from a hovering rotor: (a) out of ground effect (OGE); (b) in ground effect (IGE).
+
+                                      14
+     1.5
+
+                              Cheeseman and Bennett  Hayden
+
+                              Law, CT/ = .1          Zbrozek, CT/ = .1
+
+                              Bellinger              Cerbe
+
+     1.4                      Cheeseman              Fradenburgh
+
+                              George                 Hayden
+
+                              Knight                 Koo
+
+                              Landgrebe              Lewis
+
+     1.3                      Light                  Rabbott
+
+                              Schoppe                Zbrozek
+
+                              T613
+
+T/T  1.2
+
+     1.1
+
+     1.0
+
+     0.9
+
+          0.0  0.5  1.0  1.5         2.0     2.5     3.0                          3.5  4.0
+
+                              z/R
+
+Figure 2. Thrust augmentation versus non-dimensional rotor height; current test data in orange.
+
+               Figure 3. Diagram of T613 setup in RTC during probe rake portion.
+                                                      15
+                               Figure 4. GRMS with ROBIN-Mod7 installed in RTC during T613.
+
+                       Figure 5. Rake of multi-hole probes installed on remote traverse.
+
+Figure 6. T613 test setup during outwash velocity measurement at z/R = 1.14 with cart extension visible
+                    along forward surface and probe rake traverse at  = 180° and 2.3 r/R.
+
+                                                                    16
+                                    1.25
+
+Ground Static Pressure Ratio, p/DL      1                                                                           Ref. 6, z/R = 0.2, CT = 0.007
+                                    0.75                                                                            Ref. 6, z/R = 0.5, CT = 0.007
+                                                                                                                    Ref. 6, z/R = 1.0, CT = 0.007
+                                      0.5                                                                           Ref. 6, z/R = 2.0, CT = 0.007
+                                    0.25                                                                            Ref. 9, z/R = 0.44, CT = 0.007,  = 0°
+                                                                                                                    Ref. 9, z/R = 0.44, CT = 0.007,  = 120°
+                                        0                                                                           T613, z/R = 1.50, CT = 0.006
+                                    -0.25                                                                           T613, z/R = 1.79, CT = 0.006
+                                                                                                                    T613, z/R = 2.09, CT = 0.006
+                                     -0.5                                                                           T613, z/R = 1.50, CT = 0.009
+                                                                                                                    T613, z/R = 1.79, CT = 0.009
+                                                                                                                    T613, z/R = 2.09, CT = 0.009
+
+                                    -0.75
+
+                                           0  0.25                     0.5  0.75  1    1.25      1.5     1.75  2
+
+                                                                                  r/R
+
+                                    Figure 7. Ground static pressure ratio (p/DL) versus radial location r/R, historical data from Refs. 6 (blue) and 9
+                                                                              (orange); T613 data obtained at  = 270°.
+
+                                                                   7
+
+                                                                   6
+
+                                              Percent Download, %  5
+
+                                                                                                                                                               CT = 0.004, T589
+                                                                   4
+
+                                                                                                                                                               CT = 0.006, T589
+                                                                                                                                                               CT = 0.006, T613
+                                                                   3
+                                                                                                                                                               CT = 0.008, T589
+                                                                                                                                                               CT = 0.008, T613
+                                                                   2
+                                                                                                                                                               CT = 0.009, T613
+
+                                                                   1
+
+                                                                   0
+
+                                                                   -1
+
+                                                                       0.5  1          1.5            2        2.5
+
+                                                                                       z/R
+
+                                    Figure 8. Percent download versus rotor height ratio (z/R) for multiple heights and thrust conditions for T589
+                                                                                       (dashed) and T613 (solid).
+
+                                                                                             17
+Figure 9. Mean non-dimensionalized outwash velocities and velocity vectors at CT = 0.008 and  = 180° for
+                                                   different rotor heights.
+
+                                                                18
+Figure 10. Mean non-dimensionalized outwash velocity profiles at CT = 0.008 and  = 180° at different rotor height
+                                                  ratios for radial station indicated.
+
+                                                                     19
+Figure 11. Mean outwash velocities and velocity vectors at z/R = 1.14 and  = 180° for different rotor thrust
+                                                           coefficients.
+
+                                                                20
+Figure 12. Mean non-dimensionalized outwash velocities and velocity vectors at CT = 0.008 and z/R = 1.14 at
+                                        different measurement azimuth locations.
+
+                                                                 21
+Figure 13. Mean non-dimensionalized outwash velocity profiles with the model at CT = 0.008 and z/R = 1.14 at
+                        different measurement azimuth locations for radial station indicated.
+
+                                                                  22
+Figure 14. Mean radial non-dimensionalized outwash velocities and velocity vectors at  = 270° with the model at
+                                  CT = 0.008 and different roll angles and rotor hub heights.
+
+                                                                    23
+   Figure 15. Mean non-dimensionalized outwash velocity profiles at  = 270° with the model at CT = 0.008 and
+                           different roll angles and rotor hub heights at radial station indicated.
+
+Figure 16. Mean radial non-dimensionalized outwash velocities and velocity vectors at  = 270° with the model at
+                                       CT = 0.008 and z/R = 0.87 and different roll angles.
+                                                                    24
+Figure 17. Mean non-dimensionalized outwash velocity profiles at  = 270° with the model at CT = 0.008 and z/R =
+                               0.87 and different model roll angles at radial station indicated.
+
+                                                                    25
+ Figure 18. Non-dimensionalized outwash velocities obtained from PIV data from T589 (top) and probe rake data
+                    from multiple runs during T613, all at hub z/R = 1.140, CT = 0.008, and  indicated.
+
+Figure 19. Non-dimensionalized outwash velocity profiles obtained from PIV data from T589 (solid lines) and probe
+         rake data from T613 (dashed lines, from Run 82) at  = 270°, CT = 0.008 and radial station indicated.
+                                                                     26
+
